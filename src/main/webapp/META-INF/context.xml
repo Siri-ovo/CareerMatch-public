@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Tomcat 的应用配置。
+    sameSiteCookies="lax"：浏览器在别的网站发起的 POST 请求中不携带本站 Cookie，
+    和表单令牌一起防御 CSRF。
+-->
+<Context>
+    <CookieProcessor sameSiteCookies="lax"/>
+</Context>

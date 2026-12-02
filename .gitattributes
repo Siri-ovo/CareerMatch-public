@@ -1,0 +1,2 @@
+# deploy 下的脚本是 GBK 编码、CRLF 换行，原样保存，不做任何转换
+*.cmd -text

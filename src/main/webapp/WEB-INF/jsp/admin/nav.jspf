@@ -1,0 +1,6 @@
+<%-- 管理后台的二级导航，adminTab 由各页面设置 --%>
+<div class="admin-nav">
+    <a class="btn ${adminTab == 'stats' ? '' : 'btn-outline'}" href="${ctx}/admin/stats">数据统计</a>
+    <a class="btn ${adminTab == 'jobs' ? '' : 'btn-outline'}" href="${ctx}/admin/jobs">岗位管理</a>
+    <a class="btn ${adminTab == 'users' ? '' : 'btn-outline'}" href="${ctx}/admin/users">用户管理</a>
+</div>

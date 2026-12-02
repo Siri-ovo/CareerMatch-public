@@ -1,0 +1,7 @@
+</main>
+<footer class="footer">
+    职途智配 · 大学生职业匹配与岗位推荐系统 · 岗位数据来源：国家大学生就业服务平台
+</footer>
+<script src="${ctx}/js/fav.js"></script>
+</body>
+</html>

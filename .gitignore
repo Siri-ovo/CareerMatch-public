@@ -1,0 +1,12 @@
+target/
+
+# IDEA 和 Smart Tomcat 的本机配置，路径因人而异，各自在 IDEA 中重新配置
+.idea/
+*.iml
+.smarttomcat/
+
+# 含数据库密码，不要上传；队友复制 app.properties.example 后改名使用
+src/main/resources/app.properties
+
+*.log
+~$*

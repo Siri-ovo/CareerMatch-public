@@ -1,0 +1,57 @@
+<%-- 公共头部：每个页面先设置 pageTitle 和 activeNav，再用 include 指令引入本文件 --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<%-- 转发到 JSP 后，原始请求地址保存在 jakarta.servlet.forward.* 属性中，收藏后据此跳回当前页 --%>
+<c:set var="fwdUri" value="${requestScope['jakarta.servlet.forward.request_uri']}"/>
+<c:set var="fwdQuery" value="${requestScope['jakarta.servlet.forward.query_string']}"/>
+<c:set var="currentUrl" value="${fwdUri}${empty fwdQuery ? '' : '?'}${fwdQuery}"/>
+<%-- 防 CSRF 的隐藏字段，所有 POST 表单里写 ${csrf} 即可。令牌由 SecurityFilter 生成，是十六进制字符串，可以直接输出 --%>
+<c:set var="csrf"><input type="hidden" name="_csrf" value="${sessionScope.csrfToken}"></c:set>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> - 职途智配</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <a class="brand" href="${ctx}/index"><span class="brand-mark">职</span>职途智配</a>
+        <div class="nav-links">
+            <a href="${ctx}/index" class="${activeNav == 'home' ? 'active' : ''}">首页</a>
+            <a href="${ctx}/jobs" class="${activeNav == 'jobs' ? 'active' : ''}">岗位库</a>
+            <a href="${ctx}/user/profile" class="${activeNav == 'profile' ? 'active' : ''}">职业画像</a>
+            <a href="${ctx}/user/match" class="${activeNav == 'match' ? 'active' : ''}">匹配结果</a>
+            <a href="${ctx}/user/history" class="${activeNav == 'history' ? 'active' : ''}">匹配历史</a>
+            <a href="${ctx}/user/favorites" class="${activeNav == 'favorites' ? 'active' : ''}">我的收藏</a>
+            <c:if test="${sessionScope.loginUser.admin}">
+                <a href="${ctx}/admin/stats" class="${activeNav == 'admin' ? 'active' : ''}">管理后台</a>
+            </c:if>
+        </div>
+        <div class="nav-user">
+            <c:choose>
+                <c:when test="${not empty sessionScope.loginUser}">
+                    <a class="user-chip" href="${ctx}/user/account" title="个人中心">
+                        <span class="avatar-sm"><c:out value="${sessionScope.loginUser.username.substring(0, 1).toUpperCase()}"/></span>
+                        <c:out value="${sessionScope.loginUser.username}"/>
+                    </a>
+                    <%-- 退出用 POST 提交并带令牌，别的网站放一个链接或图片无法让用户被迫退出 --%>
+                    <form class="inline-form" method="post" action="${ctx}/logout">${csrf}
+                        <button class="link-btn" type="submit">退出</button>
+                    </form>
+                </c:when>
+                <c:otherwise>
+                    <a href="${ctx}/login">登录</a>
+                    <a href="${ctx}/register">注册</a>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</nav>
+<main class="container">
+    <%-- 显示一次性提示信息，显示后从 Session 中删除 --%>
+    <c:if test="${not empty sessionScope.flash}">
+        <div class="flash"><c:out value="${sessionScope.flash}"/></div>
+        <c:remove var="flash" scope="session"/>
+    </c:if>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>职途智配</display-name>
+
+    <!--
+        过滤器在 web.xml 中配置，因为注解 @WebFilter 无法保证执行顺序。
+        这里的顺序就是执行顺序：先统一编码，再做安全检查（CSRF 令牌、安全响应头），
+        然后检查登录，最后检查管理员权限。
+    -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.career.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>SecurityFilter</filter-name>
+        <filter-class>com.career.filter.SecurityFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>LoginFilter</filter-name>
+        <filter-class>com.career.filter.LoginFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AdminFilter</filter-name>
+        <filter-class>com.career.filter.AdminFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SecurityFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>LoginFilter</filter-name>
+        <url-pattern>/user/*</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AdminFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+
+    <!--
+        被 include 的 .jspf 片段不会继承主页面的 pageEncoding，默认按 ISO-8859-1 读取，中文会乱码。
+        这里统一规定所有 JSP 和 JSPF 都按 UTF-8 读取。
+    -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- 会话 30 分钟无操作后失效 -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <!-- 会话 Cookie 禁止 JavaScript 读取，防止被 XSS 脚本盗走 -->
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <!-- 只用 Cookie 传会话编号，不允许拼在 URL 里（避免会话编号随链接泄露） -->
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+</web-app>

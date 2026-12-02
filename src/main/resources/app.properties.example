@@ -1,0 +1,14 @@
+# 复制本文件并改名为 app.properties，再把 db.password 改成你本机 MySQL 的 root 密码。
+# app.properties 含密码，已写进 .gitignore，不会上传到 GitHub。
+db.url=jdbc:mysql://127.0.0.1:3306/career_match?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+db.user=root
+db.password=改成你本机MySQL的root密码
+
+# 大模型（可选功能）。本机没有 Ollama 时，可用 SSH 端口转发把服务器上的 11434 端口映射到本机。
+# 调用失败时系统自动改用规则生成的建议，不影响其他功能。
+ollama.url=http://127.0.0.1:11434/api/generate
+ollama.model=qwen3:4b
+# qwen3:4b 会先思考再回答，一次建议约 15 秒，超时留足余量
+ollama.timeoutSeconds=90
+# 上下文长度，限制后显存占用从几十 GB 降到几 GB
+ollama.numCtx=4096
